@@ -1,0 +1,25 @@
+{
+  "name": "project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "node love.js",
+  "type": "module",
+  "scripts": {
+    "start": "love.js",
+    "dev": "nodemon love.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dns": "^0.1.2",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.8",
+    "nodemon": "^3.1.11"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  }
+}
