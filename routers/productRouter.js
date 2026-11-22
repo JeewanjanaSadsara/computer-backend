@@ -7,7 +7,7 @@ productRouter.post("/create",createProduct)
 productRouter.get("/getAll",getAllProducts)
 productRouter.delete("/:id",delProduct)
 productRouter.put("/:id",updateProduct)
-productRouter.get("/:id",getProductById)
+productRouter.get("/:id",getProductById)   //id need to add end of the routers
 
 
 export default productRouter
