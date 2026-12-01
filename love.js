@@ -5,12 +5,18 @@ import dns from "node:dns";
 dns.setServers(["8.8.8.8","0.0.0.0"]);
 import jwt from "jsonwebtoken"
 import productRouter from "./routers/productRouter.js"
+import cors from "cors"
+import dotenv from "dotenv"  //රහස් තොරතුරු සහ සැකසුම් (settings) කේතයෙන් වෙන්ව ගබඩා කරන ෆයිල් එකක්.
+
+dotenv.config()
+
+const mongourl=process.env.mongodburl
 
 const app = express();
 
-const mongodburl="mongodb+srv://jeesersandaruwan_db_user:1234@cluster0.bpm9bmv.mongodb.net/"
+mongoose.connect(mongourl).then(()=>{console.log("mongodb is connected")})
 
-mongoose.connect(mongodburl).then(()=>{console.log("mongodb is connected")})
+app.use(cors())        //allow all domains to access from the frontend(frontend-5173, backend-5000)
 
 app.use(express.json()) //midleware-convert all thing to json format
 
@@ -21,7 +27,7 @@ app.use(                 //midleware- get encrepted token and decrept the token 
     if(authorizationHeader!=null){
 
         const token=authorizationHeader.replace("Bearer ","") // remove token's bearer keyword and space
-        jwt.verify(token,"secretkey@2003",
+        jwt.verify(token,process.env.jwt,   //import jwt from .env
             (error,content)=>{              //check the token is valid or not by reading token content
 
                 if(content==null){

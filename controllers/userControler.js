@@ -24,7 +24,7 @@ export function loginUser(req,res){
 
     user.find({email:email}).then(user=>{     //check  enterd email available from the user collections documents
         if(user[0]==null){ //show empty array when there is no email like that
-            res.json({message:"User not found"})}
+            res.status(404).json({message:"User not found"})} //මෙතන status එක අනිවාර්‍යෙන් දාන්න. මොකද ඒ error massage එක අනුව තම්‍යි. toast එක වැඩ කරන්නෙ
         else{
             const obj=user[0] //show all deatails about enterd email when its available
 
@@ -40,12 +40,12 @@ export function loginUser(req,res){
                     isMailVerified:obj.isMailVerified,
                     image:obj.Image}
 
-                const token=jwt.sign(tokenBody,"secretkey@2003", { expiresIn: "200h" })//encript the token body without password with key and give a token to user for next time login without password
+                const token=jwt.sign(tokenBody, process.env.jwt, { expiresIn: "200h" })//encript the token body without password with key and give a token to user for next time login without password
                 
-                res.json({message:"login success", token:token})
+                res.json({message:"login success", token:token, role:obj.role}) 
                 
             }else{
-                res.status(401).json({message:"password is incorrect"})
+                res.status(401).json({message:"password is incorrect"})   //මෙතන status එක අනිවාර්‍යෙන් දාන්න. මොකද ඒ error massage එක අනුව තම්‍යි. toast එක වැඩ කරන්නෙ
             }
         }    
     })}
